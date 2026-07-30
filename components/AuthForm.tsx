@@ -23,6 +23,7 @@ import { authFormSchema } from '@/lib/utils';
 import { Loader2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { signUp, signIn } from "@/lib/actions/user.actions";
+import PlaidLink from './PlaidLink';
 
 const AuthForm = ({ type }: { type: string }) => {
 const router = useRouter();
@@ -47,13 +48,25 @@ const formSchema = authFormSchema(type);
     try {
       // Sign up with Appwrite & create plaid token 
 
-      if (type === 'sign-up') {
-        const newUser = await signUp(data);
+        if (type === 'sign-up') {
+          const userData = {
+        firstName:data.firstName!,
+        lastName: data.lastName!,
+        address1: data.address1!,
+        city: data.city!,
+        state: data.state!,
+        postalCode: data.postalCode!,
+        dateOfBirth: data.dateOfBirth!,
+        ssn: data.ssn!,
+        email:data.email,
+        password: data.password
+      }
+
+        const newUser = await signUp(userData);
 
         setUser(newUser);
         }
       
-
       if (type === 'sign-in') {
         const response = await signIn({
         email: data.email,
@@ -92,19 +105,18 @@ const formSchema = authFormSchema(type);
                  : 'Sign Up'
               }
               <p className='text-16 font-normal text-gray-600'>
-                {user 
-                  ? 'Link you account to get started'
+                {user  ? 'Link you account to get started'
                   : 'Please enter your details'
-                }
+                } 
               </p>
             </h1>
           </div>
       </header>
-     {user ? (
+   {user ? (  
       <div className='flex flex-col gap-4'>
-          {/* PlaidLink */}
+          <PlaidLink user = {user} variant="primary"/> 
       </div>
-     ): (
+  ): ( 
       <>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)}
@@ -160,7 +172,7 @@ const formSchema = authFormSchema(type);
         </Link>
       </footer>
       </>
-     )}
+    )}
     </section>
   )
 }
