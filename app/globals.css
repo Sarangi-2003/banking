@@ -155,35 +155,47 @@
 
   /* Right sidebar */
   .right-sidebar {
-    @apply no-scrollbar hidden h-screen max-h-screen flex-col border-l border-gray-200 xl:flex w-[355px] xl:overflow-y-scroll !important;
+    @apply no-scrollbar hidden h-screen w-[355px] shrink-0 flex-col border-l border-gray-200 bg-white xl:flex xl:overflow-y-scroll !important;
+  }
+
+  .right-sidebar-profile {
+    @apply flex flex-col pb-10;
   }
 
   .profile-banner {
-    @apply h-[120px] w-full bg-gradient-mesh bg-cover bg-no-repeat;
+    @apply h-[124px] w-full bg-gradient-mesh bg-cover bg-center bg-no-repeat;
   }
 
   .profile {
-    @apply relative flex px-6 max-xl:justify-center;
+    @apply relative flex min-h-[132px] px-6;
   }
 
   .profile-img {
-    @apply flex-center absolute -top-8 size-24 rounded-full bg-gray-100 border-8 border-white p-2 shadow-profile;
+    @apply flex-center absolute -top-10 left-6 size-24 rounded-full bg-gray-100 border-8 border-white shadow-profile;
   }
 
   .profile-details {
-    @apply flex flex-col pt-24;
+    @apply flex flex-col gap-1 pt-16;
   }
 
   .profile-name {
-    @apply text-24 font-semibold text-gray-900;
+    @apply text-20 font-semibold text-gray-900;
   }
 
   .profile-email {
-    @apply text-16 font-normal text-gray-600;
+    @apply text-14 font-normal text-gray-600;
   }
 
   .banks {
-    @apply flex flex-col justify-between gap-8 px-6 py-8;
+    @apply flex flex-col gap-6 px-6 pb-8;
+  }
+
+  .bank-card-stack {
+    @apply relative flex min-h-[210px] items-start;
+  }
+
+  .bank-card-stack-back {
+    @apply absolute right-0 top-8 z-0 w-[90%];
   }
 
   /* My Banks */
