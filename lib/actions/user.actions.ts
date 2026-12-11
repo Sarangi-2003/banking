@@ -72,11 +72,9 @@ export const signUp = async ({ password, ...userData }: SignUpParams) => {
     const dwollaCustomerUrl = await createDwollaCustomer({
       ...userData,
       type: 'personal'
-    })
+    }).catch(() => null);
 
-    if(!dwollaCustomerUrl) throw new Error('Error creating Dwolla customer')
-
-    const dwollaCustomerId = extractCustomerIdFromUrl(dwollaCustomerUrl);
+    const dwollaCustomerId = dwollaCustomerUrl ? extractCustomerIdFromUrl(dwollaCustomerUrl) : null;
 
     const newUser = await database.createDocument(
       DATABASE_ID!,
